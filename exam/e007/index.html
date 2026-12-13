@@ -1,0 +1,310 @@
+<title>잔디 구조 ① 잎 확인시험</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, 현장 교육용 — 크고 분명하게
+   IDEA 조회 시간에 나눠 주는 그림 시험지 한 장을 휴대폰 한 화면에
+   PICTURE 영상 장면 그림이 문제마다 크게
+   COLOUR 남색 바탕 띠 + 흰 카드, 주황 강조, 초록=정답 빨강=오답
+   TYPE Noto Sans KR + Noto Sans Thai
+   LAYOUT 한 문제 한 화면, 위 진행 띠, 아래 큰 보기 버튼 */
+:root{--navy:#1F3A5F;--orange:#F28C28;--green:#2E7D32;--red:#D9463B;--bg:#EEF2EA;--card:#fff;--ink:#1E2A22;--sub:#55625A;--edge:#D4DCCB;--soft:#F3F6EF;--okbg:#E6F2E7;--ngbg:#FBE9E7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121A16;--card:#1C2621;--ink:#EAF0EA;--sub:#A9B6AD;--edge:#33423A;--soft:#232F29;--okbg:#1E3322;--ngbg:#3A2220}}
+:root[data-theme="dark"]{--bg:#121A16;--card:#1C2621;--ink:#EAF0EA;--sub:#A9B6AD;--edge:#33423A;--soft:#232F29;--okbg:#1E3322;--ngbg:#3A2220}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Noto Sans Thai",system-ui,sans-serif;font-size:17px;line-height:1.5;margin:0}
+.th{font-family:"Noto Sans Thai","Noto Sans KR",sans-serif;color:var(--sub);font-weight:500;display:block}
+.btn .th,.badge .th{color:inherit;opacity:.85;font-size:.78em;font-weight:700}
+.qn .th{display:inline;color:inherit;margin-left:6px}
+.fb>.th{color:inherit;font-size:.9em}
+.ox .th{color:var(--sub)}
+header{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding:calc(env(safe-area-inset-top,0px) + 14px) max(5vw,16px,env(safe-area-inset-right,0px)) 14px max(5vw,16px,env(safe-area-inset-left,0px))}
+.hin{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ep{background:var(--orange);color:#fff;font-weight:900;border-radius:999px;padding:2px 12px;font-size:15px}
+.ht{font-weight:700;font-size:18px;flex:1;min-width:0}
+.lang{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+main{max-width:640px;margin:0 auto;padding:16px max(5vw,16px,env(safe-area-inset-right,0px)) 40px max(5vw,16px,env(safe-area-inset-left,0px))}
+.bar{height:8px;background:var(--edge);border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.bar i{display:block;height:100%;background:var(--orange);width:0;transition:width .3s}
+.cnt{font-size:14px;color:var(--sub);font-weight:700;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:18px;overflow:hidden}
+.pic{background:var(--soft);display:flex;justify-content:center}
+.pic img{display:block;width:100%;max-height:300px;object-fit:contain}
+.pic svg{display:block;width:100%;max-width:360px;height:auto}
+.qb{padding:16px 18px 18px}
+.qn{display:inline-block;background:var(--orange);color:#fff;font-weight:900;border-radius:99px;padding:1px 10px;font-size:14px;margin-bottom:6px}
+.q{font-size:21px;font-weight:900;line-height:1.35;margin:0}
+.q .th{display:block;font-size:17px;font-weight:700;margin-top:4px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--edge);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:56px}
+.opt .no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+.opt .tx{min-width:0}.opt .tx .th{display:block;font-size:15px;margin-top:2px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--green);background:var(--okbg)}.opt.ok .no{background:var(--green)}
+.opt.ng{border-color:var(--red);background:var(--ngbg)}.opt.ng .no{background:var(--red)}
+.ox{grid-template-columns:1fr 1fr}
+.ox .opt{justify-content:center;align-items:center;flex-direction:column;gap:2px;min-height:110px}
+.ox .big{font-size:52px;font-weight:900;line-height:1}
+.ox .o .big{color:var(--green)}.ox .x .big{color:var(--red)}
+.ord .opt .no{background:var(--soft);color:var(--sub);border:2px dashed var(--edge)}
+.ord .opt.pick .no{background:var(--orange);color:#fff;border:0}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-weight:700}
+.fb.ok{background:var(--okbg);color:var(--green)}.fb.ng{background:var(--ngbg);color:var(--red)}
+.fb p{margin:4px 0 0;color:var(--ink);font-weight:500}.fb p.th{color:var(--sub)}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--navy);color:#fff;font:inherit;font-weight:900;font-size:19px;padding:15px;margin-top:14px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+:root[data-theme="dark"] .btn.alt{color:#cfe0ff;border-color:#cfe0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.alt{color:#cfe0ff;border-color:#cfe0ff}}
+.btn:disabled{opacity:.4}
+label.f{display:block;font-weight:700;margin-top:14px}
+input[type=text]{width:100%;font:inherit;font-size:19px;padding:12px 14px;border:2px solid var(--edge);border-radius:12px;background:var(--card);color:var(--ink);margin-top:6px}
+.intro h1{font-size:28px;line-height:1.2;margin:0 0 4px;letter-spacing:-.02em}
+.intro .th{font-size:16px}
+.rules{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.rules li{background:var(--soft);border-radius:12px;padding:9px 12px;font-weight:700;font-size:15px}
+.rules li .th{display:block;font-size:14px}
+.res{text-align:center;padding:22px 18px}
+.score{font-size:76px;font-weight:900;line-height:1;letter-spacing:-.03em;margin:6px 0}
+.score small{font-size:28px;color:var(--sub)}
+.badge{display:inline-block;font-weight:900;font-size:20px;border-radius:999px;padding:6px 20px;color:#fff}
+.meta{margin-top:12px;color:var(--sub);font-weight:700;font-size:15px}
+.wrong{text-align:left;margin-top:16px;display:grid;gap:8px}
+.wrong div{background:var(--ngbg);border-radius:12px;padding:10px 12px;font-size:15px;font-weight:700}
+.note{font-size:13px;color:var(--sub);margin-top:18px;text-align:center}
+.shot{margin-top:14px;background:var(--soft);border:2px dashed var(--orange);border-radius:14px;padding:10px 12px;font-weight:700;font-size:15px}
+body.ko .th{display:none!important}
+body.thonly .ko{display:none!important}
+body.thonly .th{color:var(--ink);font-size:inherit}
+</style>
+
+<header><div class="hin">
+  <span class="ep">E007</span><span class="ht">잔디 구조 ① 잎 확인시험</span>
+</div></header>
+<main id="app"></main>
+
+<script>
+const IMG = n => "img/" + n + ".jpg";
+const Q = [
+ {
+  "type": "pick",
+  "img": "q1",
+  "q": "그림에서 <b>엽신</b>은 몇 번일까?",
+  "o": [
+   "1번",
+   "2번",
+   "3번",
+   "4번"
+  ],
+  "a": 2,
+  "why": "엽신은 햇빛을 받는 넓은 잎 부분입니다. 1번은 엽초, 2번은 줄기, 4번은 칼라입니다."
+ },
+ {
+  "type": "pick",
+  "img": "q2",
+  "q": "속이 보이게 그린 그림입니다. <b>엽초</b>는 몇 번일까?",
+  "o": [
+   "1번",
+   "2번",
+   "3번",
+   "4번"
+  ],
+  "a": 3,
+  "why": "엽초는 줄기를 칼집처럼 감싸는 부분입니다. 1번은 엽초 속 어린 잎, 2번은 줄기, 3번은 엽신입니다."
+ },
+ {
+  "type": "pick",
+  "q": "엽신의 가장 중요한 역할은?",
+  "o": [
+   "줄기를 감싸 지지하고 어린 잎을 보호한다",
+   "햇빛을 받아 광합성으로 당을 만든다",
+   "물과 무기양분을 빨아들인다",
+   "줄기 밑동에서 새 곁줄기를 만든다"
+  ],
+  "a": 1,
+  "why": "엽신은 햇빛을 이용해 당을 만들고, 만든 당은 필요한 부위로 옮겨 갑니다."
+ },
+ {
+  "type": "pick",
+  "q": "엽초의 역할로 맞는 것은?",
+  "o": [
+   "줄기를 감싸 지지하고 어린 잎을 보호한다",
+   "줄기에서 새 뿌리를 만들어 낸다",
+   "엽신을 대신해 광합성으로 당을 만드는 주된 부분이다",
+   "줄기 밑동에서 새로운 곁줄기를 만들어 낸다"
+  ],
+  "a": 0,
+  "why": "엽초는 칼집처럼 줄기를 감싸서 지지하고, 속에서 자라는 어린 잎을 보호합니다."
+ },
+ {
+  "type": "pick",
+  "img": "q5",
+  "q": "그림에서 <b>엽설</b>이 있는 자리는 몇 번일까?",
+  "o": [
+   "1번",
+   "2번",
+   "3번",
+   "4번"
+  ],
+  "a": 2,
+  "why": "엽설은 엽신과 엽초가 만나는 곳의 <b>안쪽</b>에 있습니다. 한국잔디의 엽설은 아주 작아서 잘 보지 않으면 안 보입니다."
+ },
+ {
+  "type": "pick",
+  "img": "q6",
+  "q": "그림에서 잎의 <b>칼라</b>는 몇 번일까?",
+  "o": [
+   "1번",
+   "2번",
+   "3번",
+   "4번"
+  ],
+  "a": 1,
+  "why": "칼라는 엽신과 엽초가 만나는 <b>바깥쪽 띠</b>입니다. 안쪽에 있는 엽설과 자리가 다릅니다."
+ },
+ {
+  "type": "pick",
+  "q": "한국잔디에 <b>없는</b> 것은?",
+  "o": [
+   "엽이",
+   "엽신",
+   "엽초",
+   "엽설"
+  ],
+  "a": 0,
+  "why": "한국잔디에는 엽이가 없습니다. 칼라·엽설·엽이는 잔디 종류를 구별하는 단서입니다."
+ },
+ {
+  "type": "pick",
+  "img": "q8",
+  "q": "관리자가 \"잎끝 상태 좀 확인해 봐\"라고 했다. 어디를 봐야 할까?",
+  "o": [
+   "1번",
+   "2번",
+   "3번",
+   "4번"
+  ],
+  "a": 1,
+  "why": "잎끝은 엽신 끝입니다. 이름을 알면 작업 지시를 바로 알아들을 수 있습니다."
+ },
+ {
+  "type": "pick",
+  "q": "표본에서 엽설이 잘 보이지 않았다. 가장 먼저 할 일은?",
+  "o": [
+   "엽이가 있는지 보고 엽설이 있는지 판단한다",
+   "잎 바깥쪽만 살펴보고 판단한다",
+   "잎 색을 보고 판단한다",
+   "엽신을 살짝 젖히고 확대경으로 다시 확인한다"
+  ],
+  "a": 3,
+  "why": "한국잔디의 엽설은 아주 작습니다. 안 보인다고 없는 것이 아니니, 엽신을 살짝 젖히고 확대경으로 다시 봅니다."
+ },
+ {
+  "type": "pick",
+  "q": "처음 보는 잔디에서 엽이처럼 보이는 구조를 발견했다. 가장 바른 판단은?",
+  "o": [
+   "정말 엽이인지 확인하고, 엽설·칼라 등 다른 특징도 함께 살펴본다",
+   "잎 색이 비슷하면 한국잔디라고 판단한다",
+   "엽이 모양만 보고 잔디 종류를 확정한다",
+   "엽이 크기만 보고 잔디 종류를 확정한다"
+  ],
+  "a": 0,
+  "why": "한 가지 단서만으로 정하지 않습니다. 엽이·엽설·칼라를 함께 살펴보고, 모르면 관리자에게 묻습니다."
+ }
+];
+const PASS_N = 9;
+
+const app = document.getElementById("app");
+let S = {name:"", i:0, ans:[]};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function intro(){
+  app.innerHTML = `
+  <div class="card"><div class="pic"><img src="${IMG("intro")}" alt=""></div>
+  <div class="qb intro">
+    <h1>잔디 구조 ① 잎 확인시험</h1>
+    <ul class="rules">
+      <li>모두 10문제 · 답 번호만 누르면 됩니다</li>
+      <li>9문제 이상 맞으면 합격 · 틀린 문제는 이유를 바로 보여 줍니다</li>
+      <li>끝나면 결과 화면을 캡처해 단톡방에 올려 주세요</li>
+    </ul>
+    <label class="f" for="nm">이름</label>
+    <input id="nm" type="text" autocomplete="name" placeholder="홍길동" value="${esc(S.name)}">
+    <button class="btn" id="go" disabled>시작하기</button>
+  </div></div>
+  <p class="note">지앤지그래스(주) 골프장 코스관리 교육</p>`;
+  const nm = document.getElementById("nm"), go = document.getElementById("go");
+  const chk = ()=> go.disabled = !nm.value.trim();
+  nm.oninput = chk; chk();
+  nm.onkeydown = e=>{ if(e.key==="Enter" && !go.disabled) go.click(); };
+  go.onclick = ()=>{ S = {name:nm.value.trim(), i:0, ans:[]}; show(); };
+}
+
+function show(){
+  const k = S.i, q = Q[k];
+  const pic = q.svg ? `<div class="pic">${q.svg}</div>` : q.img ? `<div class="pic"><img src="${IMG(q.img)}" alt=""></div>` : "";
+  let opts = "";
+  if(q.type==="ox"){
+    opts = `<div class="opts ox">
+      <button class="opt o" data-v="O"><span class="big">O</span>맞다</button>
+      <button class="opt x" data-v="X"><span class="big">X</span>틀리다</button></div>`;
+  } else {
+    opts = `<div class="opts">` + q.o.map((o,j)=>
+      `<button class="opt" data-v="${j}"><span class="no">${j+1}</span><span class="tx">${o}</span></button>`).join("") + `</div>`;
+  }
+  app.innerHTML = `
+    <div class="bar"><i style="width:${k/Q.length*100}%"></i></div>
+    <div class="cnt">${k+1} / ${Q.length}</div>
+    <div class="card">${pic}<div class="qb">
+      <span class="qn">${q.type==="ox"?"O / X":"고르기"}</span>
+      <h2 class="q">${q.q}</h2>
+      ${opts}
+      <div id="fb"></div>
+    </div></div>`;
+  const btns = [...app.querySelectorAll(".opt")];
+  btns.forEach(b=>b.onclick=()=> judge(q, q.type==="ox" ? b.dataset.v : +b.dataset.v, btns, b));
+}
+
+function judge(q, v, btns, picked){
+  const ok = v===q.a;
+  S.ans[S.i] = ok;
+  btns.forEach(b=>{
+    b.disabled = true;
+    const bv = q.type==="ox" ? b.dataset.v : +b.dataset.v;
+    if(bv===q.a) b.classList.add("ok");
+    else if(b===picked) b.classList.add("ng");
+  });
+  const last = S.i===Q.length-1;
+  document.getElementById("fb").innerHTML = `
+    <div class="fb ${ok?"ok":"ng"}">${ok ? "정답입니다" : "틀렸습니다 · 정답을 확인하세요"}
+      <p>${q.why}</p></div>
+    <button class="btn" id="nx">${last ? "결과 보기" : "다음 문제"}</button>`;
+  const nx = document.getElementById("nx");
+  nx.onclick = ()=>{ if(last) result(); else { S.i++; show(); window.scrollTo(0,0); } };
+  nx.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function result(){
+  const n = S.ans.filter(Boolean).length, sc = Math.round(n/Q.length*100), pass = n>=PASS_N;
+  const d = new Date(), pad = x=>String(x).padStart(2,"0");
+  const when = `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const wrong = Q.map((q,j)=>S.ans[j]?"":`<div>${j+1}. ${q.q}</div>`).join("");
+  app.innerHTML = `
+    <div class="bar"><i style="width:100%"></i></div>
+    <div class="card res">
+      <div style="font-weight:900;font-size:20px">E007 잔디 구조 ① 잎</div>
+      <div class="score">${sc}<small>점</small></div>
+      <span class="badge" style="background:${pass?"var(--green)":"var(--red)"}">${pass?"합격":"다시 확인"}</span>
+      <div class="meta"><span id="who"></span> · ${n} / ${Q.length} · ${when}</div>
+      ${wrong ? `<div class="wrong"><div style="background:none;padding:0">틀린 문제</div>${wrong}</div>` : ""}
+      <div class="shot">이 화면을 캡처해 단톡방에 올려 주세요</div>
+      ${pass ? "" : `<p style="margin:12px 0 0;font-weight:700">관리자에게 틀린 문제 설명을 듣고 다시 풀어 주세요</p>`}
+      <div class="shot" style="border-color:var(--navy)">다음 단계: 관리자와 한국잔디 표본으로 엽신·엽초·칼라·엽설 자리를 직접 확인하고, 엽이가 없음을 확인합니다(확대경 사용). 시험 합격 + 실물 확인을 함께 해야 이수입니다.</div>
+    </div>
+    <button class="btn alt" id="re">다시 풀기</button>`;
+  document.getElementById("who").textContent = S.name;
+  document.getElementById("re").onclick = ()=>{ S.i=0; S.ans=[]; show(); window.scrollTo(0,0); };
+}
+intro();
+</script>

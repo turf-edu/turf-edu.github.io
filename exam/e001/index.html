@@ -1,0 +1,304 @@
+<title>골프 코스 구조 확인시험</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, 현장 교육용 — 크고 분명하게
+   IDEA 조회 시간에 나눠 주는 그림 시험지 한 장을 휴대폰 한 화면에
+   PICTURE 영상 장면 그림이 문제마다 크게
+   COLOUR 남색 바탕 띠 + 흰 카드, 주황 강조, 초록=정답 빨강=오답
+   TYPE Noto Sans KR + Noto Sans Thai
+   LAYOUT 한 문제 한 화면, 위 진행 띠, 아래 큰 보기 버튼 */
+:root{--navy:#1F3A5F;--orange:#F28C28;--green:#2E7D32;--red:#D9463B;--bg:#EEF2EA;--card:#fff;--ink:#1E2A22;--sub:#55625A;--edge:#D4DCCB;--soft:#F3F6EF;--okbg:#E6F2E7;--ngbg:#FBE9E7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121A16;--card:#1C2621;--ink:#EAF0EA;--sub:#A9B6AD;--edge:#33423A;--soft:#232F29;--okbg:#1E3322;--ngbg:#3A2220}}
+:root[data-theme="dark"]{--bg:#121A16;--card:#1C2621;--ink:#EAF0EA;--sub:#A9B6AD;--edge:#33423A;--soft:#232F29;--okbg:#1E3322;--ngbg:#3A2220}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Noto Sans Thai",system-ui,sans-serif;font-size:17px;line-height:1.5;margin:0}
+.th{font-family:"Noto Sans Thai","Noto Sans KR",sans-serif;color:var(--sub);font-weight:500;display:block}
+.btn .th,.badge .th{color:inherit;opacity:.85;font-size:.78em;font-weight:700}
+.qn .th{display:inline;color:inherit;margin-left:6px}
+.fb>.th{color:inherit;font-size:.9em}
+.ox .th{color:var(--sub)}
+header{background:var(--navy);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding:calc(env(safe-area-inset-top,0px) + 14px) max(5vw,16px,env(safe-area-inset-right,0px)) 14px max(5vw,16px,env(safe-area-inset-left,0px))}
+.hin{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ep{background:var(--orange);color:#fff;font-weight:900;border-radius:999px;padding:2px 12px;font-size:15px}
+.ht{font-weight:700;font-size:18px;flex:1;min-width:0}
+.lang{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;color:#fff;font:inherit;font-size:14px;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--navy)}
+main{max-width:640px;margin:0 auto;padding:16px max(5vw,16px,env(safe-area-inset-right,0px)) 40px max(5vw,16px,env(safe-area-inset-left,0px))}
+.bar{height:8px;background:var(--edge);border-radius:99px;overflow:hidden;margin:4px 0 6px}
+.bar i{display:block;height:100%;background:var(--orange);width:0;transition:width .3s}
+.cnt{font-size:14px;color:var(--sub);font-weight:700;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:18px;overflow:hidden}
+.pic{background:var(--soft);display:flex;justify-content:center}
+.pic img{display:block;width:100%;max-height:300px;object-fit:contain}
+.pic svg{display:block;width:100%;max-width:360px;height:auto}
+.qb{padding:16px 18px 18px}
+.qn{display:inline-block;background:var(--orange);color:#fff;font-weight:900;border-radius:99px;padding:1px 10px;font-size:14px;margin-bottom:6px}
+.q{font-size:21px;font-weight:900;line-height:1.35;margin:0}
+.q .th{display:block;font-size:17px;font-weight:700;margin-top:4px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--edge);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:56px}
+.opt .no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}
+.opt .tx{min-width:0}.opt .tx .th{display:block;font-size:15px;margin-top:2px}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--green);background:var(--okbg)}.opt.ok .no{background:var(--green)}
+.opt.ng{border-color:var(--red);background:var(--ngbg)}.opt.ng .no{background:var(--red)}
+.ox{grid-template-columns:1fr 1fr}
+.ox .opt{justify-content:center;align-items:center;flex-direction:column;gap:2px;min-height:110px}
+.ox .big{font-size:52px;font-weight:900;line-height:1}
+.ox .o .big{color:var(--green)}.ox .x .big{color:var(--red)}
+.ord .opt .no{background:var(--soft);color:var(--sub);border:2px dashed var(--edge)}
+.ord .opt.pick .no{background:var(--orange);color:#fff;border:0}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-weight:700}
+.fb.ok{background:var(--okbg);color:var(--green)}.fb.ng{background:var(--ngbg);color:var(--red)}
+.fb p{margin:4px 0 0;color:var(--ink);font-weight:500}.fb p.th{color:var(--sub)}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--navy);color:#fff;font:inherit;font-weight:900;font-size:19px;padding:15px;margin-top:14px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+:root[data-theme="dark"] .btn.alt{color:#cfe0ff;border-color:#cfe0ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.alt{color:#cfe0ff;border-color:#cfe0ff}}
+.btn:disabled{opacity:.4}
+label.f{display:block;font-weight:700;margin-top:14px}
+input[type=text]{width:100%;font:inherit;font-size:19px;padding:12px 14px;border:2px solid var(--edge);border-radius:12px;background:var(--card);color:var(--ink);margin-top:6px}
+.intro h1{font-size:28px;line-height:1.2;margin:0 0 4px;letter-spacing:-.02em}
+.intro .th{font-size:16px}
+.rules{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.rules li{background:var(--soft);border-radius:12px;padding:9px 12px;font-weight:700;font-size:15px}
+.rules li .th{display:block;font-size:14px}
+.res{text-align:center;padding:22px 18px}
+.score{font-size:76px;font-weight:900;line-height:1;letter-spacing:-.03em;margin:6px 0}
+.score small{font-size:28px;color:var(--sub)}
+.badge{display:inline-block;font-weight:900;font-size:20px;border-radius:999px;padding:6px 20px;color:#fff}
+.meta{margin-top:12px;color:var(--sub);font-weight:700;font-size:15px}
+.wrong{text-align:left;margin-top:16px;display:grid;gap:8px}
+.wrong div{background:var(--ngbg);border-radius:12px;padding:10px 12px;font-size:15px;font-weight:700}
+.note{font-size:13px;color:var(--sub);margin-top:18px;text-align:center}
+.shot{margin-top:14px;background:var(--soft);border:2px dashed var(--orange);border-radius:14px;padding:10px 12px;font-weight:700;font-size:15px}
+body.ko .th{display:none!important}
+body.thonly .ko{display:none!important}
+body.thonly .th{color:var(--ink);font-size:inherit}
+</style>
+
+<header><div class="hin">
+  <span class="ep">E001</span><span class="ht">골프 코스 구조 확인시험</span>
+</div></header>
+<main id="app"></main>
+
+<script>
+const IMG = n => "img/" + n + ".jpg";
+const Q = [
+ {
+  "type": "pick",
+  "img": "e1_q1",
+  "q": "한 홀에서 공을 처음 치는 곳은 어디일까?",
+  "o": [
+   "티",
+   "그린",
+   "러프"
+  ],
+  "a": 0,
+  "why": "한 홀은 티에서 시작해서 그린에서 끝나요."
+ },
+ {
+  "type": "pick",
+  "img": "e1_q2",
+  "q": "공을 굴려서 홀컵에 넣는 곳은 어디일까?",
+  "o": [
+   "페어웨이",
+   "그린",
+   "벙커"
+  ],
+  "a": 1,
+  "why": "그린은 잔디가 짧고 표면이 고르게 관리돼 있어요. 작은 자국도 공이 굴러가는 데 영향을 줘요."
+ },
+ {
+  "type": "pick",
+  "img": "e1_q3",
+  "q": "그림에서 칼라는 몇 번일까?",
+  "o": [
+   "1번",
+   "2번",
+   "3번"
+  ],
+  "a": 1,
+  "why": "칼라는 그린 바로 둘레에 있는 좁은 잔디 띠예요. 1번은 그린, 3번은 그린 앞에서 페어웨이와 이어지는 에이프런이에요."
+ },
+ {
+  "type": "pick",
+  "img": "e1_q4",
+  "q": "좁은 카트길에서 차 방향을 바꿔야 한다면?",
+  "o": [
+   "카트길 옆 러프로 들어가서 돌린다",
+   "그린 가장자리에서 크게 돌린다",
+   "길이 나뉘는 곳까지 가서 앞뒤로 돌린다"
+  ],
+  "a": 2,
+  "why": "카트길에서는 되도록 유턴하지 않아요. 길이 나뉘는 곳에서 앞뒤를 확인하며 여러 번 움직여 방향을 바꾸고, 앞뒤를 바꿀 때는 완전히 멈춘 뒤에 바꿔요."
+ },
+ {
+  "type": "pick",
+  "img": "e1_q5",
+  "q": "그림에서 러프는 몇 번일까?",
+  "o": [
+   "1번",
+   "2번",
+   "3번"
+  ],
+  "a": 0,
+  "why": "러프는 페어웨이(2번) 주변에서 잔디를 더 길게 관리하는 곳이에요. 3번은 그린이에요."
+ },
+ {
+  "type": "pick",
+  "img": "e1_q6",
+  "q": "그린 위를 걸을 때 하지 말아야 할 것은?",
+  "o": [
+   "발을 들어 천천히 걷기",
+   "정해진 곳으로 다니기",
+   "발을 끌거나 비틀기"
+  ],
+  "a": 2,
+  "why": "발을 끌거나 비틀면 잔디가 상하고, 공이 굴러가는 길에 자국이 남을 수 있어요."
+ },
+ {
+  "type": "pick",
+  "img": "e1_q7",
+  "q": "우리 골프장에서 홀컵을 옮길 때 티마커도 같이 옮기는 이유는?",
+  "o": [
+   "티샷 거리를 늘리려고",
+   "쓰던 잔디가 회복할 시간을 주려고",
+   "골퍼가 치는 방향을 바꾸려고"
+  ],
+  "a": 1,
+  "why": "같은 자리에서 계속 공을 치고 밟으면 잔디가 많이 상해요. 티마커를 옮기면 쓰던 자리가 회복할 수 있어요."
+ },
+ {
+  "type": "pick",
+  "img": "e1_q8",
+  "q": "지시받아 뽑은 말뚝의 원래 자리가 헷갈린다. 어떻게 할까?",
+  "o": [
+   "마음대로 꽂지 않고 관리자에게 묻는다",
+   "비슷한 자리에 꽂는다",
+   "말뚝을 그냥 눕혀 둔다"
+  ],
+  "a": 0,
+  "why": "말뚝 자리가 바뀌면 공이 구역 안인지 밖인지 판단이 달라질 수 있어요."
+ },
+ {
+  "type": "pick",
+  "img": "e1_q9",
+  "q": "스프링클러에서 물이 새는 것을 봤다. 어떻게 보고할까?",
+  "o": [
+   "\"3번 홀 스프링클러에서 물이 새요.\"",
+   "\"3번 홀 오른쪽 잔디에 물이 고여 있어요.\"",
+   "\"○○코스 3번 홀, 티에서 봐서 오른쪽 스프링클러에서 물이 새요. 손바닥만 한 웅덩이가 생겼어요.\""
+  ],
+  "a": 2,
+  "why": "어디에서(코스·홀·방향), 무엇이, 얼마나 이상한지 알려 줘야 관리자가 빨리 찾아요. 안전하게 찍을 수 있으면 사진도 보내요."
+ },
+ {
+  "type": "pick",
+  "img": "e1_q10",
+  "q": "연못 주변의 빨간 말뚝은 무엇을 표시할까?",
+  "o": [
+   "골프 경기에서 쓰는 구역(페널티구역)의 경계",
+   "작업자가 안전하게 일할 수 있는 경계",
+   "예초기로 깎아야 하는 경계"
+  ],
+  "a": 0,
+  "why": "빨간·노란 말뚝은 페널티구역 표시예요. 안전한 작업선이 아니에요. 물가 경사면에서는 관리자 지시를 따라요."
+ }
+];
+const PASS_N = 9;
+
+const app = document.getElementById("app");
+let S = {name:"", i:0, ans:[]};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function intro(){
+  app.innerHTML = `
+  <div class="card"><div class="pic"><img src="${IMG("e1_intro")}" alt=""></div>
+  <div class="qb intro">
+    <h1>골프 코스 구조 확인시험</h1>
+    <ul class="rules">
+      <li>모두 10문제 · 번호나 O/X만 누르면 됩니다</li>
+      <li>9문제 이상 맞으면 합격 · 틀린 문제는 이유를 바로 보여 줍니다</li>
+      <li>끝나면 결과 화면을 캡처해 단톡방에 올려 주세요</li>
+    </ul>
+    <label class="f" for="nm">이름</label>
+    <input id="nm" type="text" autocomplete="name" placeholder="홍길동" value="${esc(S.name)}">
+    <button class="btn" id="go" disabled>시작하기</button>
+  </div></div>
+  <p class="note">지앤지그래스(주) 골프장 코스관리 신입 교육</p>`;
+  const nm = document.getElementById("nm"), go = document.getElementById("go");
+  const chk = ()=> go.disabled = !nm.value.trim();
+  nm.oninput = chk; chk();
+  nm.onkeydown = e=>{ if(e.key==="Enter" && !go.disabled) go.click(); };
+  go.onclick = ()=>{ S = {name:nm.value.trim(), i:0, ans:[]}; show(); };
+}
+
+function show(){
+  const k = S.i, q = Q[k];
+  const pic = q.svg ? `<div class="pic">${q.svg}</div>` : q.img ? `<div class="pic"><img src="${IMG(q.img)}" alt=""></div>` : "";
+  let opts = "";
+  if(q.type==="ox"){
+    opts = `<div class="opts ox">
+      <button class="opt o" data-v="O"><span class="big">O</span>맞다</button>
+      <button class="opt x" data-v="X"><span class="big">X</span>틀리다</button></div>`;
+  } else {
+    opts = `<div class="opts">` + q.o.map((o,j)=>
+      `<button class="opt" data-v="${j}"><span class="no">${j+1}</span><span class="tx">${o}</span></button>`).join("") + `</div>`;
+  }
+  app.innerHTML = `
+    <div class="bar"><i style="width:${k/Q.length*100}%"></i></div>
+    <div class="cnt">${k+1} / ${Q.length}</div>
+    <div class="card">${pic}<div class="qb">
+      <span class="qn">${q.type==="ox"?"O / X":"고르기"}</span>
+      <h2 class="q">${q.q}</h2>
+      ${opts}
+      <div id="fb"></div>
+    </div></div>`;
+  const btns = [...app.querySelectorAll(".opt")];
+  btns.forEach(b=>b.onclick=()=> judge(q, q.type==="ox" ? b.dataset.v : +b.dataset.v, btns, b));
+}
+
+function judge(q, v, btns, picked){
+  const ok = v===q.a;
+  S.ans[S.i] = ok;
+  btns.forEach(b=>{
+    b.disabled = true;
+    const bv = q.type==="ox" ? b.dataset.v : +b.dataset.v;
+    if(bv===q.a) b.classList.add("ok");
+    else if(b===picked) b.classList.add("ng");
+  });
+  const last = S.i===Q.length-1;
+  document.getElementById("fb").innerHTML = `
+    <div class="fb ${ok?"ok":"ng"}">${ok ? "정답입니다" : "틀렸습니다 · 정답을 확인하세요"}
+      <p>${q.why}</p></div>
+    <button class="btn" id="nx">${last ? "결과 보기" : "다음 문제"}</button>`;
+  const nx = document.getElementById("nx");
+  nx.onclick = ()=>{ if(last) result(); else { S.i++; show(); window.scrollTo(0,0); } };
+  nx.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function result(){
+  const n = S.ans.filter(Boolean).length, sc = Math.round(n/Q.length*100), pass = n>=PASS_N;
+  const d = new Date(), pad = x=>String(x).padStart(2,"0");
+  const when = `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const wrong = Q.map((q,j)=>S.ans[j]?"":`<div>${j+1}. ${q.q}</div>`).join("");
+  app.innerHTML = `
+    <div class="bar"><i style="width:100%"></i></div>
+    <div class="card res">
+      <div style="font-weight:900;font-size:20px">E001 골프 코스 구조</div>
+      <div class="score">${sc}<small>점</small></div>
+      <span class="badge" style="background:${pass?"var(--green)":"var(--red)"}">${pass?"합격":"다시 확인"}</span>
+      <div class="meta"><span id="who"></span> · ${n} / ${Q.length} · ${when}</div>
+      ${wrong ? `<div class="wrong"><div style="background:none;padding:0">틀린 문제</div>${wrong}</div>` : ""}
+      <div class="shot">이 화면을 캡처해 단톡방에 올려 주세요</div>
+      ${pass ? "" : `<p style="margin:12px 0 0;font-weight:700">관리자에게 틀린 문제 설명을 듣고 다시 풀어 주세요</p>`}
+    </div>
+    <button class="btn alt" id="re">다시 풀기</button>`;
+  document.getElementById("who").textContent = S.name;
+  document.getElementById("re").onclick = ()=>{ S.i=0; S.ans=[]; show(); window.scrollTo(0,0); };
+}
+intro();
+</script>
